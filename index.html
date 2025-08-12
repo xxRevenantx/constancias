@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ficha técnica de persona</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0f2438; --muted:#657289; --line:#e6edf5; --chip:#f2f7ff; }
+  *{ box-sizing:border-box }
+  body{ margin:0; padding:24px; background:#f7f9fc; font-family:Inter,system-ui,Arial,sans-serif; color:var(--ink) }
+  .sheet{
+    max-width:920px; margin:auto; background:#fff; border:1px solid var(--line);
+    border-radius:14px; box-shadow:0 8px 24px rgba(15,36,56,.06); overflow:hidden;
+  }
+  .sheet header{
+    display:flex; align-items:center; gap:16px; padding:18px 22px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,#fafcff);
+  }
+  .logo{
+    width:150px; height:150px; border-radius:12px; color:#fff; display:grid; place-items:center; font-weight:700;
+  }
+  img{
+    width: 150px;
+  }
+  .title{ font-weight:700; font-size:18px; }
+  .subtitle{ color:var(--muted); font-size:13px; }
+
+  .content{ display:grid; gap:22px; padding:22px; }
+  @media (max-width:720px){ .content{ grid-template-columns: 1fr; } }
+
+  .photo{
+    width:100%; aspect-ratio:3/4; border:1px solid var(--line); border-radius:12px; background:#f4f7fb;
+    display:grid; place-items:center; color:var(--muted); font-size:13px;
+  }
+  .side{
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px }
+  .chip{ background:var(--chip); border:1px solid var(--line); padding:6px 10px; border-radius:999px; font-size:12px; color:#24507a; }
+
+  .grid{
+    display:grid; grid-template-columns: repeat(2,1fr); gap:10px;
+  }
+  @media (max-width:920px){ .grid{ grid-template-columns: repeat(3,1fr); } }
+  @media (max-width:560px){ .grid{ grid-template-columns: repeat(2,1fr); } }
+
+  .field{
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fff;
+    display:flex; flex-direction:column; gap:4px; min-height:64px;
+  }
+  .label{ font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:var(--muted) }
+  .value{ font-size:14px; font-weight:600; }
+
+  .row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px }
+  @media (max-width:560px){ .row{ grid-template-columns: 1fr; } }
+
+  footer{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:14px 22px; border-top:1px solid var(--line); background:#fbfdff; color:var(--muted); font-size:12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header>
+    <div class="logo">
+        <img src="assets/logo-unificado.jpg" alt="Logo del CUM" />
+    </div>
+    <div>
+      <div class="title">Datos de la Constancia</div>
+      <div class="subtitle">Centro Universitario Moctezuma · C.C.T. 12PSU0173I</div>
+    </div>
+  </header>
+
+  <section class="content">
+
+
+    <!-- Datos -->
+    <div class="side">
+      <div class="chips">
+        <span class="chip">Modalidad: Presencial</span>
+        <span class="chip" style="background:#d4f7dc; color:#217a3c;">Status: Cursado</span>
+      </div>
+ 
+
+      <!-- Datos principales -->
+      <div class="grid">
+        <div class="field" style="grid-column: span 1;">
+          <div class="label">Nombre completo</div>
+          <div class="value">Carlos Chávez Rojo</div>
+        </div>
+        <div class="field">
+          <div class="label">Sexo</div>
+          <div class="value">Masculino</div>
+        </div>
+   
+        <div class="field" style="grid-column: span 2;">
+          <div class="label">Folio de constancia</div>
+          <div class="value">CON-2025-0456</div>
+        </div>
+           </div>
+
+   
+      <!-- Bloque secundario -->
+      <div class="row">
+        <div class="field">
+          <div class="label">Curso</div>
+          <div class="value">Nivelación psicopedagógica para docentes de educación media superior y superior del área de las Ciencias Experimentales</div>
+        </div>
+        <div class="field">
+          <div class="label">Duración</div>
+          <div class="value">30 horas</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <div class="label">Periodo cursado</div>
+          <div class="value">20 al 31 de enero de 2025</div>
+        </div>
+        <div class="field">
+          <div class="label">Lugar/Fecha de emisión</div>
+          <div class="value">Cd. Altamirano, 02-jul-2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Rector: M.C.E. José Rubén Solórzano Carbajal</span>
+    <span>Generado: <span id="fecha-hoy"></span></span>
+    <script>
+      document.getElementById('fecha-hoy').textContent = new Date().toLocaleDateString('es-MX', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+    </script>
+  </footer>
+</div>
+
+</body>
+</html>
